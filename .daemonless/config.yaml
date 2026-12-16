@@ -13,3 +13,6 @@ build:
         - "pip:/.cache/pip"
         - "npm:/.npm"
         - "cargo:/.cargo"
+cit:
+  mode: health
+  port: 8888

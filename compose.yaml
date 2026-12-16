@@ -1,0 +1,45 @@
+services:
+  jupyter-notebook:
+    image: ghcr.io/appjail-makejails/jupyter-notebook:15.1
+    restart: unless-stopped
+    ports:
+      - 8888:8888/tcp
+    volumes:
+      - /containers/jupyter-notebook/noroot:/noroot
+    environment:
+      JUPYTER_CMD: lab
+      PGID: "1000"
+      PUID: "1000"
+      UMASK: "0022"
+x-daemonless:
+  title: Project Jupyter
+  description: Project Jupyter is a project to develop open-source software, open standards, and services for interactive computing across multiple programming languages.
+  category: DevOps
+  upstream_url: https://github.com/jupyter/docker-stacks
+  web_url: https://jupyter.org
+  appjail: true
+  docs:
+    ports:
+      "8888": Web UI
+    volumes:
+      /noroot:
+        desc: Work directory (notebooks, data, uploads)
+        level: primary
+    env:
+      JUPYTER_CMD:
+        desc: 'Jupyter frontend: lab (JupyterLab), notebook (classic) or nbclassic'
+        type: choice
+        level: options
+        options:
+          - lab
+          - notebook
+          - nbclassic
+      PGID:
+        desc: Equivalent to `PUID` but for the Process Group ID.
+        level: advanced
+      PUID:
+        desc: Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
+        level: advanced
+      UMASK:
+        desc: Override default umask setting.
+        level: advanced
