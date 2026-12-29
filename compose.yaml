@@ -1,6 +1,6 @@
 services:
   jupyter-notebook:
-    image: ghcr.io/appjail-makejails/jupyter-notebook:15.1
+    image: ghcr.io/appjail-makejails/jupyter-notebook:15.2
     restart: unless-stopped
     ports:
       - 8888:8888/tcp
